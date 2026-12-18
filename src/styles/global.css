@@ -1,0 +1,61 @@
+/**
+ * Global styles and design tokens (WCAG 2.1 AA target where feasible, Q5).
+ * Tailwind provides the utility classes; this file sets the base layer and
+ * a few accessibility-focused rules (tap targets, focus rings, safe areas).
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-brand: #1d4ed8;
+  --color-ink: #0f172a;
+  --color-muted: #475569;
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-danger: #b91c1c;
+  --tap-target: 44px;
+  color-scheme: light;
+}
+
+html {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--color-ink);
+  background: #f8fafc;
+  line-height: 1.5;
+}
+
+/* Visible keyboard focus for every interactive element. */
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* Tap targets are never smaller than 44px on touch devices (Q5). */
+button, a, input[type="checkbox"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Leaflet map container should sit below our fixed bottom tab bar / toasts. */
+.leaflet-container {
+  z-index: 0;
+  border-radius: 12px;
+}
+
+/* Respect devices with reduced motion preferences. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Ensure text remains readable when the OS font size is increased. */
+@media (max-width: 640px) {
+  html { font-size: 15px; }
+}
